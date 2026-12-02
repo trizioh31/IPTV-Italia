@@ -1,43 +1,33 @@
-# IPTV-Italia
+# IPTV Italia — lista M3U e guida EPG
 
-Lista personale di canali TV italiani in formato M3U, aggiornata automaticamente.
+Raccolta automatica, aggiornata ogni giorno, di due cose:
 
-## File nella repository
+- **`iptvitaplus.m3u`** — playlist M3U di canali TV italiani (Rai, Mediaset,
+  televisioni locali e regionali, canali FAST), ordinata per gruppi
+  (Rai, Mediaset, Sport, Film e serie, Notizie, e così via) e con numerazione
+  LCN. Ogni canale viene verificato prima della pubblicazione: se il flusso
+  non risponde, il canale non entra in lista.
+- **`epg-completo.xml`** — guida programmi (XMLTV) unificata, costruita
+  unendo più sorgenti EPG e allineata ai `tvg-id` della lista: il palinsesto
+  compare sul canale giusto senza configurazioni a mano.
 
-| File | Cosa è |
-|------|--------|
-| `iptvitaplus.m3u` | la lista attiva — è questa che va aperta in TiviMate, VLC, Kodi o simili |
-| `iptvitaplus_oldcategory.m3u` | la versione precedente, con i canali raggruppati per categoria: la tengo come riferimento |
-| `logos/` | immagini dei canali |
+## Come si usa
 
-## Come nasce questa lista
+Nella propria app (TiviMate, OTT Navigator e simili):
 
-Questa repository nasce come **fork di [Tundrak/IPTV-Italia](https://github.com/Tundrak/IPTV-Italia)** e per
-anni il contenuto è stato quello del fork. Da novembre 2026 non è più così: la lista è generata dalla
-pipeline di **[Ric-82/iptv-italia-builder](https://github.com/Ric-82/iptv-italia-builder)**.
+- **Lista M3U**: `https://raw.githubusercontent.com/trizioh31/IPTV-Italia/main/iptvitaplus.m3u`
+- **Guida EPG (XMLTV)**: `https://raw.githubusercontent.com/trizioh31/IPTV-Italia/main/epg-completo.xml`
 
-La pipeline raccoglie i canali da liste pubbliche, li unifica per nome, sceglie per ogni canale il flusso
-migliore preferendo i domini ufficiali degli editori (`rai.it`, `mediaset.net`, `la7.it`…) ai re-streamer,
-e verifica che i flussi rispondano prima di pubblicarli.
+## Fonti dei contenuti
 
-Il fork di Tundrak resta il parente da cui è partito tutto: non è più la fonte dei canali.
+Nessun canale è ospitato qui: la lista contiene solo collegamenti a flussi
+pubblici già disponibili online, presi da questi progetti e servizi:
 
-## Aggiornamenti
+- Liste e verifica dei flussi: [iptv-italia-builder](https://github.com/Ric-82/iptv-italia-builder)
+- Guida EPG nazionale: [iptv-epg.org](https://iptv-epg.org)
+- Guida EPG tvit: [tvit.leicaflorianrobert.dev](https://tvit.leicaflorianrobert.dev/epg/list.xml)
+- Canali FAST Pluto TV e Samsung TV Plus: [i.mjh.nz](https://i.mjh.nz/)
+- Canali FAST e Rakuten: [epgshare01](https://epgshare01.online/epgshare01/)
 
-Gli aggiornamenti sono automatici: i commit portano il messaggio `aggiornamento automatico`.
-
-Il tag **`prima-di-ric82`** segna l'ultima lista precedente al cambio di sistema: per tornare indietro
-basta fare il checkout di quel tag.
-
-## EPG
-
-L'header del file dichiara la guida programmi:
-
-```
-x-tvg-url="https://iptv-epg.org/files/epg-it.xml"
-```
-
-## Note
-
-I flussi sono quelli pubblicati dagli editori e sono pensati per la visione all'interno dell'Italia.
-Questa repository non ospita contenuti: contiene soltanto indirizzi.
+Tutti i contenuti appartengono ai rispettivi proprietari. Questo repository
+si limita a raccogliere, ordinare e pubblicare palinsesti già pubblici.
